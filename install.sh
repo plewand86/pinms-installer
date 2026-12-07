@@ -835,6 +835,10 @@ configure_cron_and_permissions() {
   sed -i "s#/var/www/pinms#${APP_DIR}#g" "$CRON_FILE"
 
   mkdir -p "$APP_DIR/backups" "$APP_DIR/logs" "$APP_DIR/uploads" "$APP_DIR/templates/default/templates_c" "$APP_DIR/playwright-browsers"
+  # Ponizsze chmod zmieniaja uprawnienia plikow sledzonych - bez tego Git widzialby je jako
+  # lokalne zmiany ("old mode 100644 / new mode 100755") i aktualizacja z panelu WWW bylaby
+  # zablokowana. Przed chown, bo "git config" jako root zapisuje .git/config na nowo.
+  git -C "$APP_DIR" config core.fileMode false
   chown -R www-data:www-data "$APP_DIR"
   find "$APP_DIR" -path "$APP_DIR/.git" -prune -o -type d -exec chmod 755 {} +
   find "$APP_DIR" -path "$APP_DIR/.git" -prune -o -type f -exec chmod 644 {} +
