@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+# "su" bez "-" (Debian) zostawia PATH zwyklego uzytkownika, bez /usr/sbin - a tam leza nginx,
+# runuser i czesc narzedzi systemowych ("nginx: nie znaleziono polecenia" w polowie instalacji)
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${PATH:+:$PATH}"
+
 # Instalator PINMS - jedno polecenie na swiezym Debianie/Ubuntu (jako root):
 #
 #   bash <(curl -fsSL https://raw.githubusercontent.com/plewand86/pinms-installer/main/install.sh)
